@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>育成シミュレーション(プロトタイプ)</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <div class="card">
+        <!-- ★タイトルも洗濯中と育成中で切り替え -->
+        {% if not state %}
+            <h1>🥚育てるモンスターを選ぼう!</h1>
+            <p style="font-size: 0.85rem;color: #64748b;text-align: center;"></p>
+            <!-- ★モンスター選択画面 -->
+            <form action="{{ url_for('start') }}" method="POST" class="monster-select">
+               {% for key,m in monsters.items() %}
+                   <button type="submit" name="monster" value="{{ key }}" class="btn-monster">
+                       <strong>{{ m.name }}</strong><br>
+                       <small>体力: {{ m.hp }} / かしこさ: {{ m.intelligence }}</small><br>
+                       <small style="color: #64748b;">{{ m.desc }}</small>
+                   </button>
+                   {% endfor %}
+            </form>
+        {% else %}
+            <div class="status-grid">
+                <div class="status-box">
+                    <div class="status-label">❤ 体力</div>
+                    <div class="status-value">{{ state.hp }} / {{state.max_hp}}</div>
+                </div>
+                <div class="status-box">
+                    <div class="status-label">📒 かしこさ</div>
+                    <div class="status-value">{{ state.intelligence }}</div>
+                </div>
+                <div class="status-box">
+                    <div class="status-label">💦 ストレス</div>
+                    <div class="status-value">{{ state.stress }}</div>
+                </div>
+            </div>
+        
+            <!-- 行動ボタン(ゲーム中のみ表示) -->
+             {% if not state.is_finished %}
+                <form action="{{ url_for('action') }}" method="POST" class="actions">
+                    <button type="submit" name="command" value="study" class="btn-study">📖 勉強する<br><small>(かしこさUP / 体力DOWN)</small></button>
+                    <button type="submit" name="command" value="rest" class="btn-rest">💤 休む<br><small>(体力・ストレス回復)</small></button>
+                    <button type="submit" name="command" value="play" class="btn-play">⚽ 遊ぶ<br><small>(MAx体力UP・ストレスDOWN)</small></button>
+                </form>
+            {% else %}
+                <!-- エンディング結果(ゲーム終了時に表示) -->
+                 <div class="ending-box">
+                    <h2>🎉 育成結果 🎉</h2>
+                    <p style="font-size: 1.2rem; font-weight: bold;">{{state.ending}}</p>
+                 </div>
+            {% endif %}
+             
+            <!-- リセットボタン -->
+             <form action="{{ url_for('reset') }}" method="POST">
+                <button type="submit" class="btn-reset">🔙 最初からやり直す</button>
+             </form>
+        {% endif %}
+        <div class="history-section">
+           <h2>📜 歴代の育成記録(最新10件)</h2>
+    
+           {% if history %}
+           <ul class="history-list">
+               {% for record in history %}
+               <li class="history-itme">
+                   <div class="history-ending">{{record.ending}}</div>
+                   <div class="history-meta">
+                       <span>名前:{{ record.name }}</span>
+                       <span>かしこさ:{{ record.intelligence }}</span>
+                       <span>日時:{{ record.created_at }}</span>
+                   </div>
+               </li>
+               {% endfor %}
+           </ul>
+           {% else %}
+               <p class="no-history">まだ記録がありません。最初のエンディングを目指そう!</p>
+           {% endif %}
+        </div>
+    </div>
+</body>
+</html>

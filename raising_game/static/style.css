@@ -1,0 +1,195 @@
+body{
+    font-family: "Meiryo",sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card{
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0,08);
+}
+
+h1{
+    font-size: 1.5rem;
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.turn-badge{
+    display: inline-block;
+    background: #4a90e2;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.status-grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.status-box{
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+}
+
+.status-label{
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.status-value{
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.message-box{
+    background: #eef6ff;
+    border-left: 4px solid #4a90e2;
+    padding: 14px;
+    border-radius: 4px;
+    line-height: 1.6;
+}
+
+.actions{
+    display: flex;
+    gap: 12px;
+    flex-wrap: 1.6;
+}
+
+button{
+    flex: 1;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover{
+    opacity: 0.85;
+}
+
+.btn-study{
+    background-color: #3b82f6;
+    color:white
+}
+
+.btn-rest{
+    background-color: #10b981;
+    color: white;
+}
+
+.btn-reset{
+    background-color: #64748b;
+    color:white;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.ending-box{
+    background:#fef3c7;
+    border: 2px solid #f59e0b;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* 歴代の育成記録エリア */
+.history-section{
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #cbd5e1;
+}
+
+.history-section h2{
+    font-size: 1.15rem;
+    color: #334155;
+    margin-bottom: 12px;
+}
+
+.history-list{
+    list-style:none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item{
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.history-ending{
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.history-meta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.no-history{
+    font-size: 0.9rem;
+    color: #64748b;
+    background-color: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    text-align:center;
+}
+
+.monster-select{
+    display:flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+btn-monster{
+    background-color: #f8fafc;
+    color: #1e293b;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: left;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-monster:hover{
+    border-color: #4a90e2;
+    background-color: #eef6ff;
+}
+
+.btn-play{
+    background-color: #f59e0b;
+    color: white;
+}
