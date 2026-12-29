@@ -193,3 +193,35 @@ btn-monster{
     background-color: #f59e0b;
     color: white;
 }
+
+/* メッセージに「大成功」が出たときの協調(キラキラ枠) */
+.message-box.great-success{
+    background-color: #fef9c3;
+    border-left-color: #eab308;
+    animation: popIn 0.4s ease-out;
+}
+
+/* メッセージに「暴走」が出たときの協調(画面がガタっと揺れる!) */
+.card.shake{
+    animation: shake 0.4s ease-in-out;
+}
+.message-box.danger{
+    background-color: #fee2e2;
+    border-left-color: #ef4444;
+}
+
+/* 揺れるときの定義 */
+@keyframes shake{
+    0%,100%{ transform: translateX(0);}
+    20%{transform: translateX(-8px);}
+    40%{transform: translateX(8px);}
+    60%{transform: translateX(-5px);}
+    80%{transform: translateX(5px);}
+}
+
+/* ポンっと弾む動きの定義 */
+@keyframes popIn{
+    0%{transform: scale(0.95); opacity: 0.7;}
+    50%{transform: scale(1.02); }
+    100%{transform: scale(1); opacity: 1;}
+}
