@@ -103,3 +103,16 @@ def test_determine_ending_branches():
 
     state["intelligence"] = 69
     assert "のんびり" in determine_ending(state)
+
+def test_stress_event_triggers_when_stress_reaches_80():
+    """ストレスが80以上に達したとき、暴走イベントが発生することを確認"""
+    state = create_initial_state("slime")
+    state["stress"] = 70 #　勉強すると +15 で 85になりイベントが発生！
+    state["hp"] = 100 
+    state["intelligence"] = 50
+
+    updated_state , _  = process_action(state,"study")
+
+    assert updated_state["stress"] == 30
+    assert updated_state["hp"] == 100 - 20 - 15 # 勉強(-20) + イベント(-15)
+    assert "暴走" in updated_state["message"]
