@@ -38,6 +38,11 @@
                 </div>
             </div>
         
+            <!-- メッセージ表示エリア -->
+             <div class="message-box">
+                {{ state.message }}
+             </div>
+             
             <!-- 行動ボタン(ゲーム中のみ表示) -->
              {% if not state.is_finished %}
                 <form action="{{ url_for('action') }}" method="POST" class="actions">
