@@ -114,6 +114,14 @@ def process_action(state,command):
         state["hp"] = max(0,state["hp"] - 10)
         state["stress"] = max(0,state["stress"] - 15)
         state["message"] = "⚽ 思いっきり遊んで鍛えた!MAX体力が20上がった!"
+
+    # ストレス爆発イベント(ストレス80以上のとき)
+    if state["stress"] >= 80:
+        state["hp"] = max(0,state["hp"]-15)
+        state["intelligence"] = max(0,state["intelligence"] - 5)
+        state["stress"] = 30
+        state["message"] += "💥ストレスが玄関を超え、暴走してしまった!(体力-15 / かしこさ-5 / ストレスが30にリセット)"
+    
     # --- ターン経過と終了判定 --- 
     state["turn"] += 1 
     just_finished = False
