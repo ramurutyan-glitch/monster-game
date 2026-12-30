@@ -106,7 +106,7 @@ def process_action(state,command):
 
     elif command == "play":
         if state["hp"] < 10:
-            state["masage"] = "⚠️ ヘトヘトで遊ぶ元気がない!まずは休もう。"
+            state["message"] = "⚠️ ヘトヘトで遊ぶ元気がない!まずは休もう。"
             # session["game_state"] = state 
             return state,False
         
