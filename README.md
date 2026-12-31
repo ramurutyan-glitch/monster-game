@@ -1,3 +1,5 @@
+URL https://monster-game-2.onrender.com
+
 # モンスター育成シミュレーションゲーム（Flask × SQLite）
 
 Python（Flask）とSQLiteを使用して開発した、ターン制のモンスター育成シミュレーションWebアプリです。
