@@ -9,6 +9,7 @@ from game_logic import create_initial_state,get_available_monsters,process_actio
 #Flaskアプリケーションの初期化
 app = Flask(__name__)
 app.secret_key = "taising_gem_serect_key_dev"
+init_db()
 
 @app.route("/",methods=["GET"])
 def index():
